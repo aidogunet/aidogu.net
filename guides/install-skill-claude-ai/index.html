@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to upload a skill to Claude (ZIP, 3 minutes) — Aidogu</title>
+<meta name="description" content="Turn code execution on, zip the skill folder the right way, upload it from the Skills page, and test it. Step by step for Claude.ai on web and desktop.">
+<link rel="canonical" href="https://aidogu.net/guides/install-skill-claude-ai/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aidogu">
+<meta property="og:title" content="How to upload a skill to Claude (ZIP, 3 minutes) — Aidogu">
+<meta property="og:description" content="Turn code execution on, zip the skill folder the right way, upload it from the Skills page, and test it. Step by step for Claude.ai on web and desktop.">
+<meta property="og:url" content="https://aidogu.net/guides/install-skill-claude-ai/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to upload a skill to Claude (ZIP, 3 minutes)", "description": "Turn code execution on, zip the skill folder the right way, upload it from the Skills page, and test it. Step by step for Claude.ai on web and desktop.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "publisher": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "mainEntityOfPage": "https://aidogu.net/guides/install-skill-claude-ai/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/guides/" class="active">Guides</a><a href="/free/etsy-tag-check/">Free Tag Check</a><a href="/pack/etsy-listing-refresh/" class="nav-cta">Pack — $19</a><a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="guide-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>How to upload a skill to Claude (ZIP, 3 minutes)</nav>
+    <div class="meta-line"><span class="tag">Guide 02 · Install</span><span>Last checked: December 2026</span><span>3 min read</span></div>
+    <h1>How to upload a skill to Claude (ZIP, 3 minutes)</h1>
+  </div>
+</div>
+<div class="guide-body">
+  <div class="wrap">
+    <article class="prose">
+      <p>Claude.ai does not read a folder on your computer the way Claude Code does. You upload the skill as a zip file, one skill at a time. The whole job takes about three minutes, and almost every failure comes from how the zip is built.</p>
+<h2>Before you start</h2>
+<ul><li>You need a paid Claude plan that includes Skills, and <strong>code execution turned on</strong>.</li><li>In Claude: <strong>Settings → Capabilities</strong> → turn on <strong>Code execution and file creation</strong>. Without this, a skill may list but its instructions and scripts will not run.</li></ul>
+<h2>Step 1 — zip one skill folder</h2>
+<p>Unzip the pack you downloaded. Inside <code>etsy-listing-refresh/skills/</code> you will find four folders:</p>
+<pre><code>skills/
+├── etsy-listing-audit/
+├── etsy-tags/
+├── etsy-profit-math/
+└── etsy-buyer-replies/</code></pre>
+<p>Pick one folder, for example <code>etsy-tags</code>, and zip <strong>the folder itself</strong>. The zip must open to the folder, not to <code>SKILL.md</code> sitting alone at the top level.</p>
+<p>The structure inside <code>etsy-tags.zip</code> has to look like this:</p>
+<pre><code>etsy-tags.zip
+└── etsy-tags/
+    ├── SKILL.md
+    └── references/
+        └── tag-groups.md</code></pre>
+<p>If the zip opens straight to <code>SKILL.md</code> with no folder around it, Claude.ai may reject the upload or show the skill with the wrong name.</p>
+<p><strong>On macOS (Finder):</strong> right-click the <code>etsy-tags</code> folder → <strong>Compress "etsy-tags"</strong>. <strong>On Windows (Explorer):</strong> right-click the folder → <strong>Send to → Compressed (zipped) folder</strong>. <strong>In a terminal (any OS):</strong></p>
+<pre><code class="language-bash">zip -r etsy-tags.zip etsy-tags/</code></pre>
+<h2>Step 2 — upload it</h2>
+<ol><li>Open your Skills page at <code>claude.ai/plugins</code>.</li><li>Choose <strong>Add</strong> → <strong>Upload skill</strong>.</li><li>Drop in <code>etsy-tags.zip</code>.</li><li>Turn the skill on.</li></ol>
+<p>Repeat for each skill folder you want. Each skill is its own zip. Do not zip all four together.</p>
+<h2>Step 3 — test it</h2>
+<p>Start a new chat and ask for the thing the skill does. For <code>etsy-tags</code>:</p>
+<pre><code>Use etsy-tags to build 13 tags for this listing.
+Title: Printable Weekly Meal Planner, A4 A5 Letter, Instant Download PDF
+Description: A one-page weekly meal planner you print at home.</code></pre>
+<p>A working skill answers with a tag table where every tag has a character count of 20 or fewer. If the chat answers generically without the table, the skill is not turned on or its description did not match your request. Try naming the skill directly, as in the example above.</p>
+<h2>Checks before you upload</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Zip contains a folder (<code>etsy-tags/SKILL.md</code>)</td><td>Claude.ai reads the folder name</td></tr><tr><td>Folder name equals <code>name:</code> in <code>SKILL.md</code></td><td>Lowercase, hyphens only</td></tr><tr><td><code>description:</code> includes "Use when ..."</td><td>That sentence is the trigger</td></tr><tr><td><code>SKILL.md</code> under 500 lines</td><td>Long files waste context; move detail to <code>references/</code></td></tr><tr><td>No Claude-only fields if you also use Codex or Cursor</td><td>Keeps the same folder portable</td></tr><tr><td>Code execution is on</td><td>Scripts and file steps need it</td></tr></tbody></table></div>
+<h2>Common upload problems</h2>
+<p><strong>"The upload won't take the file."</strong> Check that the extension is <code>.zip</code> and that the archive contains a folder. Re-zip from the folder, not from inside it. If you selected <code>SKILL.md</code> and zipped that, the folder is missing.</p>
+<p><strong>The skill lists but never runs.</strong> Look at the <code>description:</code> line. A description that only says what the skill is, without when to use it, is easy for the model to skip. Compare it with the examples in <a href="/guides/skill-md-format/">SKILL.md, field by field</a>.</p>
+<p><strong>A script inside the skill does nothing.</strong> Turn on code execution, or ask in the chat to run the script. Skills that ship a Python script (like the paid <code>etsy-profit-math</code>) also work without it: their SKILL.md carries the formula so the chat can do the math itself.</p>
+<p><strong>The skill worked yesterday and not today.</strong> Check which conversation you are in. Skills are per account, not per chat; a wrong account or a wrong tool (a plain project without skills) explains most "it disappeared" reports.</p>
+<h2>Claude.ai vs Claude Code — what changes</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Claude Code</th><th>Claude.ai</th></tr></thead><tbody><tr><td>Where the skill lives</td><td><code>~/.claude/skills/</code> or <code>.claude/skills/</code></td><td>Uploaded zip on your account</td></tr><tr><td>Install step</td><td>Copy folder, restart</td><td>Zip folder, upload, toggle on</td></tr><tr><td>Code execution</td><td>Already on</td><td>Must be enabled in Settings → Capabilities</td></tr><tr><td>Sharing</td><td>Copy the folder or a repo</td><td>Zip and upload again on the other account</td></tr><tr><td>The <code>SKILL.md</code> itself</td><td>Same format</td><td>Same format</td></tr></tbody></table></div>
+<p>One file format, two loaders. A skill you installed in Claude Code can be uploaded to Claude.ai without any change, and the other way round — just zip the folder for Claude.ai.</p>
+<h2>Sources</h2>
+<ul><li>Claude skills how-to: https://claude.com/docs/skills/how-to</li><li>Claude Help Center, Use skills in Claude: https://support.claude.com/en/articles/12512180-use-skills-in-claude</li><li>Agent Skills specification: https://github.com/agentskills/agentskills</li></ul>
+      
+<aside class="cta-card">
+  <div class="k">Free sample · MIT</div>
+  <h3>Try Etsy Tag Check on one listing</h3>
+  <p>The lite version of the tag tool: counts 13 tags against the 20-character limit and flags repeats. No email needed. If you want the full set — audit, tag builder, fee math, buyer replies — the pack is $19 until January 2, 2027.</p>
+  <div class="btn-row">
+    <a class="btn" href="/free/etsy-tag-check/">Get the free Tag Check</a>
+    <a class="btn btn-secondary" href="/pack/etsy-listing-refresh/">See the pack — $19</a>
+  </div>
+</aside>
+      <div class="guide-foot-nav"><a href="/guides/install-claude-skills-claude-code/"><small>← Previous · 01</small>How to install a skill in Claude Code (3 commands)</a><a href="/guides/skill-md-format/" style="text-align:right"><small>Next · 03 →</small>SKILL.md, field by field: the 6 frontmatter fields</a></div>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+        <p>Small skills that finish the boring half of running a shop.</p>
+        <a class="mail" href="mailto:hellomoon7777@gmail.com">hellomoon7777@gmail.com</a>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/free/etsy-tag-check/">Free Tag Check</a>
+        <a href="/pack/etsy-listing-refresh/">Etsy Listing Refresh — $19</a>
+      </div>
+      <div class="foot-col">
+        <h4>Trust</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/refunds/">Refunds</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Aidogu. Not affiliated with Etsy or Anthropic. Etsy, Claude, Codex, Cursor, and Gemini are trademarks of their respective owners and are named only to describe what the skills work with.</p>
+      <p>Field limits and fees checked December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install a skill in Claude Code (3 commands) — Aidogu</title>
+<meta name="description" content="Create the skills folder, copy the skill in, restart, then check with /skills. Three commands, the exact folder layout, and the one-line fix when a skill does not show up.">
+<link rel="canonical" href="https://aidogu.net/guides/install-claude-skills-claude-code/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aidogu">
+<meta property="og:title" content="How to install a skill in Claude Code (3 commands) — Aidogu">
+<meta property="og:description" content="Create the skills folder, copy the skill in, restart, then check with /skills. Three commands, the exact folder layout, and the one-line fix when a skill does not show up.">
+<meta property="og:url" content="https://aidogu.net/guides/install-claude-skills-claude-code/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to install a skill in Claude Code (3 commands)", "description": "Create the skills folder, copy the skill in, restart, then check with /skills. Three commands, the exact folder layout, and the one-line fix when a skill does not show up.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "publisher": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "mainEntityOfPage": "https://aidogu.net/guides/install-claude-skills-claude-code/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/guides/" class="active">Guides</a><a href="/free/etsy-tag-check/">Free Tag Check</a><a href="/pack/etsy-listing-refresh/" class="nav-cta">Pack — $19</a><a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="guide-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>How to install a skill in Claude Code (3 commands)</nav>
+    <div class="meta-line"><span class="tag">Guide 01 · Install</span><span>Last checked: December 2026</span><span>4 min read</span></div>
+    <h1>How to install a skill in Claude Code (3 commands)</h1>
+  </div>
+</div>
+<div class="guide-body">
+  <div class="wrap">
+    <article class="prose">
+      <p>A skill in Claude Code is just a folder with a <code>SKILL.md</code> file inside. You do not install a package, run a setup wizard, or paste an API key. You put the folder where Claude Code looks for skills, restart the terminal, and check the list.</p>
+<p>This walkthrough uses a small example skill called <code>etsy-tag-check</code>. Swap in the name of the skill you are installing.</p>
+<h2>Where Claude Code looks for skills</h2>
+<div class="table-wrap"><table><thead><tr><th>Scope</th><th>Folder</th><th>When to use it</th></tr></thead><tbody><tr><td>Personal (all projects)</td><td><code>~/.claude/skills/</code></td><td>Skills you want in every session</td></tr><tr><td>Project</td><td><code>.claude/skills/</code> in the repo root</td><td>Skills that belong to one project and travel with it</td></tr></tbody></table></div>
+<p>Each skill gets its own folder, and the folder name must match the <code>name:</code> line in the frontmatter:</p>
+<pre><code>~/.claude/skills/
+└── etsy-tag-check/
+    └── SKILL.md</code></pre>
+<p>The file name is <code>SKILL.md</code> in capitals. Not <code>skill.md</code>, not <code>SKILL.md.txt</code>.</p>
+<h2>The three commands</h2>
+<p>Assuming you have unzipped the skill folder and your terminal is in the folder that contains it:</p>
+<pre><code class="language-bash">mkdir -p ~/.claude/skills
+cp -R etsy-tag-check ~/.claude/skills/
+claude</code></pre>
+<p>That is the whole install:</p>
+<ol><li><code>mkdir -p ~/.claude/skills</code> creates the personal skills folder if it does not exist yet. The <code>-p</code> flag means "do nothing if it already exists".</li><li><code>cp -R etsy-tag-check ~/.claude/skills/</code> copies the whole folder, including any <code>references/</code> or <code>scripts/</code> subfolders.</li><li><code>claude</code> starts Claude Code. Skills are read at startup, so a session that was already open will not see the new folder.</li></ol>
+<p>Inside the Claude Code session, type:</p>
+<pre><code>/skills</code></pre>
+<p>You should see <code>etsy-tag-check</code> in the list, with its description. If it is there, try it on a real task:</p>
+<pre><code>Use etsy-tag-check on this listing:
+Title: 2027 Weekly Planner Printable, Minimal To Do List, A4 A5 Letter, Instant Download PDF
+Tags: weekly planner, planner printable, printable planner, weekly planner insert</code></pre>
+<h2>What "installed" actually means</h2>
+<p>Nothing is compiled or registered. Claude Code reads the frontmatter of every <code>SKILL.md</code> under <code>~/.claude/skills/</code> and <code>.claude/skills/</code> when a session starts, then loads the body of a skill only when a request matches its <code>description</code>. That has two practical consequences:</p>
+<ul><li><strong>The <code>description</code> is the trigger.</strong> A skill with a vague description may be installed and still never get used. It should say what the skill does and when to use it, in the form "Use when ...".</li><li><strong>You can edit the file any time.</strong> Change the text in <code>SKILL.md</code>, start a new session, and the next run uses the new version. Keep it under 500 lines and move long reference material into a <code>references/</code> folder.</li></ul>
+<h2>If <code>/skills</code> does not list it</h2>
+<p>Check these in order. Nine times out of ten it is the first one.</p>
+<ol><li><strong>Folder name and <code>name:</code> do not match.</strong> <code>name: etsy-tag-check</code> needs a folder called <code>etsy-tag-check</code>, all lowercase, hyphens only.</li><li><strong>The file sits one level too deep.</strong> <code>.../etsy-tag-check/etsy-tag-check/SKILL.md</code> is the classic result of unzipping a zip that already contains a folder. Move the inner folder up one level.</li><li><strong>The file has a hidden extension.</strong> On Windows, Notepad can save <code>SKILL.md</code> as <code>SKILL.md.txt</code>. Check with <code>ls -la ~/.claude/skills/etsy-tag-check/</code>.</li><li><strong>The frontmatter is broken.</strong> It has to open with <code>---</code> on the first line, hold <code>name:</code> and <code>description:</code>, and close with another <code>---</code> line. A missing closing line makes the whole skill invisible.</li><li><strong>You are in an old session.</strong> Open a new terminal and run <code>claude</code> again.</li></ol>
+<p>For a full checklist of seven checks in order, see <a href="/guides/skill-not-loading/">Skill not loading? 7 checks, in order</a>.</p>
+<h2>On Windows or WSL</h2>
+<p>The same idea applies with a different home path. In PowerShell the folder is <code>C:\Users\&lt;you&gt;\.claude\skills\</code>, and <code>$HOME</code> points there. The full command set, plus the three mistakes that break the load on Windows, is in <a href="/guides/claude-skills-windows/">Where Claude skills live on Windows</a>.</p>
+<p>If you use WSL, run <code>claude</code> inside WSL and put skills in the Linux home folder (<code>~/.claude/skills/</code>). A skill copied to the Windows <code>C:\Users\...</code> folder will not be seen by a Claude Code process running in Linux.</p>
+<h2>Where the same folders work besides Claude Code</h2>
+<p>The same <code>SKILL.md</code> folder works in Codex, Cursor, and Gemini CLI. Codex and other agents that follow the open Agent Skills layout look in <code>.agents/skills/</code> (or <code>~/.agents/skills/</code>), Cursor reads <code>.cursor/skills/</code>, and Gemini CLI reads <code>~/.gemini/skills/</code>. Details and the one command that copies a skill into all of them: <a href="/guides/one-skill-four-agents/">One SKILL.md, four agents</a>.</p>
+<h2>Sources</h2>
+<ul><li>Claude Code docs, Skills: https://code.claude.com/docs/en/skills</li><li>Agent Skills specification: https://github.com/agentskills/agentskills</li><li>Agent Skills open standard overview: https://agentscamp.com/guides/skills/agent-skills-open-standard</li></ul>
+      
+<aside class="cta-card">
+  <div class="k">Free sample · MIT</div>
+  <h3>Try Etsy Tag Check on one listing</h3>
+  <p>The lite version of the tag tool: counts 13 tags against the 20-character limit and flags repeats. No email needed. If you want the full set — audit, tag builder, fee math, buyer replies — the pack is $19 until January 2, 2027.</p>
+  <div class="btn-row">
+    <a class="btn" href="/free/etsy-tag-check/">Get the free Tag Check</a>
+    <a class="btn btn-secondary" href="/pack/etsy-listing-refresh/">See the pack — $19</a>
+  </div>
+</aside>
+      <div class="guide-foot-nav"><span></span><a href="/guides/install-skill-claude-ai/" style="text-align:right"><small>Next · 02 →</small>How to upload a skill to Claude (ZIP, 3 minutes)</a></div>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+        <p>Small skills that finish the boring half of running a shop.</p>
+        <a class="mail" href="mailto:hellomoon7777@gmail.com">hellomoon7777@gmail.com</a>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/free/etsy-tag-check/">Free Tag Check</a>
+        <a href="/pack/etsy-listing-refresh/">Etsy Listing Refresh — $19</a>
+      </div>
+      <div class="foot-col">
+        <h4>Trust</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/refunds/">Refunds</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Aidogu. Not affiliated with Etsy or Anthropic. Etsy, Claude, Codex, Cursor, and Gemini are trademarks of their respective owners and are named only to describe what the skills work with.</p>
+      <p>Field limits and fees checked December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill not loading? 7 checks, in order — Aidogu</title>
+<meta name="description" content="Work through these seven checks once — name match, file name, description trigger, code execution, frontmatter, restart, session — and most Claude skill problems are found in under two minutes.">
+<link rel="canonical" href="https://aidogu.net/guides/skill-not-loading/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aidogu">
+<meta property="og:title" content="Skill not loading? 7 checks, in order — Aidogu">
+<meta property="og:description" content="Work through these seven checks once — name match, file name, description trigger, code execution, frontmatter, restart, session — and most Claude skill problems are found in under two minutes.">
+<meta property="og:url" content="https://aidogu.net/guides/skill-not-loading/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Skill not loading? 7 checks, in order", "description": "Work through these seven checks once — name match, file name, description trigger, code execution, frontmatter, restart, session — and most Claude skill problems are found in under two minutes.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "publisher": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "mainEntityOfPage": "https://aidogu.net/guides/skill-not-loading/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/guides/" class="active">Guides</a><a href="/free/etsy-tag-check/">Free Tag Check</a><a href="/pack/etsy-listing-refresh/" class="nav-cta">Pack — $19</a><a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="guide-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>Skill not loading? 7 checks, in order</nav>
+    <div class="meta-line"><span class="tag">Guide 07 · Format</span><span>Last checked: December 2026</span><span>3 min read</span></div>
+    <h1>Skill not loading? 7 checks, in order</h1>
+  </div>
+</div>
+<div class="guide-body">
+  <div class="wrap">
+    <article class="prose">
+      <p>A skill that does not load almost always has a small, boring cause. Run these seven checks in order and stop at the first one that fails.</p>
+<h2>1. Folder name equals the <code>name:</code> line</h2>
+<p>The folder must match the frontmatter exactly: lowercase, hyphens, no spaces.</p>
+<pre><code>etsy-tag-check/SKILL.md      name: etsy-tag-check   ✓
+Etsy Tag Check/SKILL.md      name: etsy-tag-check   ✗
+etsy_tag_check/SKILL.md      name: etsy-tag-check   ✗</code></pre>
+<p>Check it in a terminal:</p>
+<pre><code class="language-bash">ls ~/.claude/skills/
+head -3 ~/.claude/skills/etsy-tag-check/SKILL.md</code></pre>
+<h2>2. <code>SKILL.md</code> is directly inside the folder</h2>
+<p>The loader reads <code>skills/&lt;name&gt;/SKILL.md</code>. It does not search deeper.</p>
+<pre><code>~/.claude/skills/etsy-tag-check/SKILL.md                 ✓
+~/.claude/skills/etsy-tag-check/etsy-tag-check/SKILL.md  ✗ (one level too deep)
+~/.claude/skills/etsy-tag-check/skill.md                 ✗ (wrong case)
+~/.claude/skills/etsy-tag-check/SKILL.md.txt             ✗ (hidden .txt)</code></pre>
+<p>The double-folder problem comes from unzipping a zip that already contains the folder. Move the inner folder up one level.</p>
+<h2>3. The <code>description:</code> says when to use the skill</h2>
+<p>This is the check people skip. A skill can be installed correctly and still never trigger, because the description only says what it is.</p>
+<pre><code class="language-yaml"># weak — never triggers reliably
+description: Etsy tag helper.
+
+# strong — says what and when
+description: Checks an Etsy listing&#x27;s tags against Etsy&#x27;s limits (13 tags, 20 characters each) and flags repeats and character-rule breaks. Use when the user pastes Etsy tags or asks whether their tags are okay.</code></pre>
+<p>The trigger sentence starts with "Use when" and uses the words a user would actually type.</p>
+<h2>4. Claude.ai only: code execution is on</h2>
+<p>In Claude: <strong>Settings → Capabilities</strong> → <strong>Code execution and file creation</strong> must be on. With it off, uploaded skills may show in the list but not run their steps properly.</p>
+<p>Claude Code does not have this switch; it is always on.</p>
+<h2>5. The frontmatter is valid</h2>
+<ul><li><code>---</code> on line 1, no blank line above.</li><li>Closing <code>---</code> after the fields.</li><li><code>name:</code> and <code>description:</code> both present.</li><li>Values with <code>:</code> inside are fine after the first colon; values with quotes are quoted consistently.</li><li><code>metadata</code> values are strings.</li></ul>
+<p>If a YAML parser would choke on the block, the client quietly skips the skill. When unsure, copy the frontmatter shape from <a href="/guides/skill-md-format/">SKILL.md, field by field</a> and change only the values.</p>
+<h2>6. Restart the app or terminal</h2>
+<p>Skills are read when a session starts. After adding or editing a folder:</p>
+<ul><li>Claude Code: exit and run <code>claude</code> again, then <code>/skills</code>.</li><li>Claude.ai: start a new chat after turning the skill on.</li><li>Desktop apps: fully quit, not just close the window.</li></ul>
+<h2>7. You are in the right place and saying the right thing</h2>
+<ul><li><strong>Right folder for the tool:</strong> Claude Code reads <code>~/.claude/skills/</code> and <code>.claude/skills/</code>. Codex and others read <code>.agents/skills/</code>. A skill in the wrong agent's folder is invisible to that agent.</li><li><strong>Right project:</strong> a project-level skill only exists inside that project.</li><li><strong>Name it in the prompt:</strong> if the description is close but not firing, ask directly — "Use etsy-tag-check on these tags: ...".</li><li><strong>One fresh session:</strong> an old conversation can keep the context it started with.</li></ul>
+<h2>Quick symptom table</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Most likely cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>/skills</code> is empty</td><td>Wrong folder or no skills yet</td><td>Check path in step 1 and 2</td></tr><tr><td>Skill is listed but never used</td><td>Description has no trigger sentence</td><td>Rewrite <code>description:</code> (step 3)</td></tr><tr><td>Claude.ai upload refused</td><td>Zip has no top-level folder</td><td>Re-zip the folder itself</td></tr><tr><td>Works in terminal, not in Claude.ai</td><td>Not uploaded there</td><td>Upload the zip, turn on code execution</td></tr><tr><td>Worked yesterday, gone today</td><td>New machine, new account, or project folder</td><td>Reinstall in the right home</td></tr><tr><td>Skill loads but output ignores the rules</td><td>Rules are buried</td><td>Move "Never ..." rules to the top of the body</td></tr></tbody></table></div>
+<h2>The one-line check to run first</h2>
+<pre><code class="language-bash">find ~/.claude/skills -maxdepth 3 -name &quot;SKILL.md&quot; -print</code></pre>
+<p>If that command prints nothing, the skill is not installed where Claude Code looks, and nothing else on this page matters yet.</p>
+<h2>Sources</h2>
+<ul><li>Claude Code docs, Skills: https://code.claude.com/docs/en/skills</li><li>Claude Help Center, Use skills in Claude: https://support.claude.com/en/articles/12512180-use-skills-in-claude</li><li>Agent Skills specification: https://github.com/agentskills/agentskills</li></ul>
+      
+<aside class="cta-card">
+  <div class="k">Paid pack · $19 launch</div>
+  <h3>Etsy Listing Refresh — four Agent Skills</h3>
+  <p>Audit a listing, build 13 tags that fit, see what a sale leaves after fees, and draft buyer replies you can send. Install in 3 minutes; 14-day fix-or-refund.</p>
+  <div class="btn-row">
+    <a class="btn" href="/pack/etsy-listing-refresh/">See the pack — $19</a>
+    <a class="btn btn-secondary" href="/free/etsy-tag-check/">Try the free Tag Check</a>
+  </div>
+</aside>
+      <div class="guide-foot-nav"><a href="/guides/one-skill-four-agents/"><small>← Previous · 06</small>One SKILL.md, four agents: Claude Code, Codex, Cursor, Gemini CLI</a><a href="/guides/test-a-skill-before-you-upload/" style="text-align:right"><small>Next · 08 →</small>How to test a skill before you upload it (5 prompts)</a></div>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+        <p>Small skills that finish the boring half of running a shop.</p>
+        <a class="mail" href="mailto:hellomoon7777@gmail.com">hellomoon7777@gmail.com</a>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/free/etsy-tag-check/">Free Tag Check</a>
+        <a href="/pack/etsy-listing-refresh/">Etsy Listing Refresh — $19</a>
+      </div>
+      <div class="foot-col">
+        <h4>Trust</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/refunds/">Refunds</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Aidogu. Not affiliated with Etsy or Anthropic. Etsy, Claude, Codex, Cursor, and Gemini are trademarks of their respective owners and are named only to describe what the skills work with.</p>
+      <p>Field limits and fees checked December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

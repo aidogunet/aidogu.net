@@ -1,0 +1,30 @@
+# Aidogu
+
+> Small skills that finish the boring half of running a shop. Agent Skills for Etsy sellers and solo shops, by Aidogu (aidogu.net).
+
+## Pack
+- [Etsy Listing Refresh — 4 Agent Skills for Titles, Tags, Pricing & Buyer Replies](https://aidogu.net/pack/etsy-listing-refresh/): $19 launch price ($24 regular). Paste a listing; get a title that fits 140 characters, 13 tags that fit 20 each, fee math, and buyer replies. Works with Claude Code, Claude.ai, Codex, Cursor, Gemini CLI.
+
+## Free sample
+- [Etsy Tag Check](https://aidogu.net/free/etsy-tag-check/): Free MIT Agent Skill that checks Etsy tags against the 13-tag / 20-character limits. Full SKILL.md on the page, ZIP download, no email.
+
+## Guides
+- [How to install a skill in Claude Code (3 commands)](https://aidogu.net/guides/install-claude-skills-claude-code/): Create the skills folder, copy the skill in, restart, then check with /skills. Three commands, the exact folder layout, and the one-line fix when a skill does not show up.
+- [How to upload a skill to Claude (ZIP, 3 minutes)](https://aidogu.net/guides/install-skill-claude-ai/): Turn code execution on, zip the skill folder the right way, upload it from the Skills page, and test it. Step by step for Claude.ai on web and desktop.
+- [SKILL.md, field by field: the 6 frontmatter fields](https://aidogu.net/guides/skill-md-format/): The six Agent Skills frontmatter fields — name, description, license, compatibility, metadata, allowed-tools — with the real limits, a valid example, and the rules that make a skill load everywhere.
+- [Where Claude skills live on Windows (and 3 mistakes that stop them loading)](https://aidogu.net/guides/claude-skills-windows/): The exact Windows path for Claude Code skills, the PowerShell commands to install one, and the three mistakes that keep skills from loading on Windows.
+- [Skills vs MCP vs subagents: which one do you actually need?](https://aidogu.net/guides/skills-vs-mcp-vs-subagents/): A one-minute decision table for three things people mix up. Knowledge and procedure go in a skill, outside systems go through MCP, delegating a task goes to a subagent.
+- [One SKILL.md, four agents: Claude Code, Codex, Cursor, Gemini CLI](https://aidogu.net/guides/one-skill-four-agents/): The folder each agent reads for Agent Skills, the frontmatter subset that works in all of them, and how to write a SKILL.md that does not break outside Claude.
+- [Skill not loading? 7 checks, in order](https://aidogu.net/guides/skill-not-loading/): Work through these seven checks once — name match, file name, description trigger, code execution, frontmatter, restart, session — and most Claude skill problems are found in under two minutes.
+- [How to test a skill before you upload it (5 prompts)](https://aidogu.net/guides/test-a-skill-before-you-upload/): Three trigger prompts, one non-trigger prompt, and one edge-case prompt. A five-minute pass/fail checklist that catches skills that load but never fire, or fire but skip their own rules.
+- [5 Etsy seller jobs you can hand to a skill (with a free SKILL.md)](https://aidogu.net/guides/claude-skills-for-etsy-sellers/): Listing audits, 13-tag builds, real fee math, buyer replies, and a weekly refresh routine — the exact SKILL.md for a free tag checker is below, ready to copy.
+- [Etsy tags: 13 tags, 20 characters, and the rules most sellers miss](https://aidogu.net/guides/etsy-tag-rules-and-limits/): Etsy allows 13 tags per listing, 20 characters each, letters, numbers and spaces only. The character counts that trip shops up, five common mistakes, and a before-and-after set.
+- [Etsy titles: 140 characters is a limit, not a target](https://aidogu.net/guides/etsy-title-characters/): Etsy titles can hold 140 characters, and Etsy itself suggests fewer than 15 words, no repetition, and no subjective filler. Here is the checklist and a 132-to-98 character rewrite.
+- [How to share a skill with a VA or your team](https://aidogu.net/guides/share-a-skill-with-your-team/): Three ways to give a skill to a virtual assistant or teammate — a zip, a private repo, or a shared plugin — with the folder structure, install steps, and license rules to keep straight.
+
+## About
+- [About Aidogu](https://aidogu.net/about/)
+- [Contact](https://aidogu.net/contact/): hellomoon7777@gmail.com
+- [Terms](https://aidogu.net/terms/) · [Privacy](https://aidogu.net/privacy/) · [Refunds](https://aidogu.net/refunds/)
+
+Not affiliated with Etsy or Anthropic. Etsy field limits and fees checked December 2026.

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Etsy Tag Check — an Agent Skill that counts your tags — Aidogu</title>
+<meta name="description" content="A free Agent Skill that checks your Etsy tags against the real limits — 13 tags, 20 characters each — and flags repeats, filler, and character-rule breaks. No email needed.">
+<link rel="canonical" href="https://aidogu.net/free/etsy-tag-check/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aidogu">
+<meta property="og:title" content="Free Etsy Tag Check — an Agent Skill that counts your tags — Aidogu">
+<meta property="og:description" content="A free Agent Skill that checks your Etsy tags against the real limits — 13 tags, 20 characters each — and flags repeats, filler, and character-rule breaks. No email needed.">
+<meta property="og:url" content="https://aidogu.net/free/etsy-tag-check/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Etsy Tag Check", "applicationCategory": "BusinessApplication", "operatingSystem": "Claude Code, Claude.ai, Codex, Cursor, Gemini CLI", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://aidogu.net/free/etsy-tag-check/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/guides/">Guides</a><a href="/free/etsy-tag-check/" class="active">Free Tag Check</a><a href="/pack/etsy-listing-refresh/" class="nav-cta">Pack — $19</a><a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="pack-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Free<span>/</span>Etsy Tag Check</nav>
+    <p class="eyebrow">Free sample · MIT license · no email</p>
+    <h1>Etsy Tag Check</h1>
+    <p class="lead">A free Agent Skill that checks your Etsy tags against the real limits — 13 tags, 20 characters each — and flags repeats, filler, and character-rule breaks. No email needed.</p>
+    <div class="btn-row">
+      <a class="btn" href="/downloads/etsy-tag-check-free-sample-v1.0.zip" download="etsy-tag-check.zip">Download ZIP — free</a>
+      <a class="btn btn-secondary" href="#skill-md">Read the SKILL.md</a>
+      <a class="text-link" href="/pack/etsy-listing-refresh/">Or see the full pack — $19 →</a>
+    </div>
+    <p class="hero-meta">1 file · installs in Claude Code, Claude.ai, Codex, Cursor, Gemini CLI<br>No email · no sign-up · no cookies</p>
+  </div>
+</div>
+<div class="pack-body">
+  <div class="wrap">
+    <article class="prose">
+      <p><strong>This is the lite version of Tag Workshop (<code>etsy-tags</code>) from the Etsy Listing Refresh pack.</strong></p>
+<p>It checks the tags you already have: counts every tag against Etsy's 20-character limit, flags over-13 sets, repeated phrases, filler words, and character-rule breaks, then suggests fixes using words already in your listing. No search volume guesses, no ranking promises.</p>
+<h2>What it does</h2>
+<ul><li>Counts all 13 tag slots and every character, including spaces.</li><li>Flags reordered duplicates like <code>digital planner</code> and <code>planner digital</code>.</li><li>Flags character-rule breaks (Etsy allows letters, numbers, spaces, and <code>'</code> or <code>-</code> inside a word, never at the start).</li><li>Suggests replacements from your title, each with <code>[count]</code> of 20 or less.</li><li>Never pads to 13 if you only have 6 real tags.</li></ul>
+<p><strong>No email. No sign-up.</strong> Download the folder and use it.</p>
+<h2>What the full pack adds</h2>
+<p><code>etsy-tag-check</code> checks existing tags. The paid pack's <code>etsy-tags</code> builds a fresh 13-tag set from your title and description, and the pack adds listing audit, fee math, and buyer replies. <a href="/pack/etsy-listing-refresh/">See the pack — $19</a>.</p>
+<h2 id="skill-md">The full SKILL.md</h2>
+<p class="copy-hint">Everything in the skill, in one file. Put it in a folder called <code>etsy-tag-check</code> and install it (steps below), or download the ZIP above.</p>
+<pre class="long copyable"><code class="language-markdown">---
+name: etsy-tag-check
+description: Checks an Etsy listing&#x27;s tags against Etsy&#x27;s real limits (13 tags, 20 characters each) and flags duplicates, wasted words, and tags that break the character rules. Suggests fixes using words already in the listing. Use when the user pastes Etsy tags or asks whether their tags are okay.
+license: MIT
+---
+
+# Etsy Tag Check
+
+A quick pass over an Etsy listing&#x27;s tags. No data needed, no guesses about search volume.
+
+## Ask for
+
+If the user hasn&#x27;t included them, ask for:
+
+1. The tags (one per line, or comma-separated)
+2. The listing title (needed for suggestions)
+
+## Steps
+
+1. Count the tags. Flag anything over 13.
+2. Count characters for every tag, including spaces. Flag any tag over 20 and give the exact count.
+3. Flag character-rule breaks. Etsy tags allow letters, numbers, spaces, and an apostrophe or hyphen inside a word (never at the start).
+4. Flag repeats. Tags that share the main word, or differ only by word order (&quot;digital planner&quot; and &quot;planner digital&quot;), count as the same search.
+5. Flag filler. Tags made only of words like gift, cute, best, new, sale, unless the item really is a gift.
+6. Suggest replacements using words already in the title. Put the character count in brackets after each suggestion.
+
+## Output
+
+- A table: Tag | Chars | Status (OK / over 20 / repeat / filler / bad character)
+- &quot;Count: X of 13 used&quot;
+- &quot;Fixed tags:&quot; up to 13 tags, numbered, each with [count] of 20 or less
+- One line: &quot;Next best place for your keywords: the first sentence of your description.&quot;
+
+## Rules
+
+- Never invent search-volume numbers or call a tag &quot;high traffic&quot;. You don&#x27;t have that data.
+- Never return a tag longer than 20 characters.
+- Don&#x27;t pad to 13 if the seller only has 6 real tags. Say so.</code></pre>
+<h2 id="example">Example output</h2>
+<p class="lead-small">Input: a made-up 2027 weekly planner listing with 13 tags.</p>
+<div class="table-wrap"><table><thead><tr><th>Tag</th><th>Chars</th><th>Status</th></tr></thead><tbody><tr><td>weekly planner</td><td>14</td><td>OK</td></tr><tr><td>planner printable</td><td>17</td><td>OK</td></tr><tr><td>printable planner</td><td>17</td><td>repeat — same words reordered as <code>planner printable</code></td></tr><tr><td>weekly planner insert</td><td>21</td><td>over 20 by 1; also repeats <code>weekly planner</code></td></tr><tr><td>to do list printable</td><td>20</td><td>OK</td></tr><tr><td>printable to do list</td><td>20</td><td>repeat — same words reordered</td></tr><tr><td>minimalist planner</td><td>18</td><td>OK</td></tr><tr><td>a4 planner insert</td><td>17</td><td>OK</td></tr><tr><td>a5 planner insert</td><td>17</td><td>OK</td></tr><tr><td>letter planner</td><td>14</td><td>OK</td></tr><tr><td>instant download</td><td>16</td><td>OK</td></tr><tr><td>digital product</td><td>15</td><td>OK (vague)</td></tr><tr><td>weekly planner pdf</td><td>18</td><td>repeat — shares <code>weekly planner</code></td></tr></tbody></table></div>
+<p><strong>Count:</strong> 13 of 13 used.</p>
+<p><strong>Fixed tags:</strong> weekly planner [14] · planner printable [17] · to do list printable [20] · minimalist planner [18] · a4 planner insert [17] · a5 planner insert [17] · letter planner [14] · instant download [16] · digital product [15] · 2027 weekly planner [19] · student planner [15] · teacher planner [15] · new year planner [16]</p>
+<h2 id="install">Install in one minute</h2>
+<p><strong>Claude Code</strong></p>
+<pre><code class="language-bash">mkdir -p ~/.claude/skills
+cp -R etsy-tag-check ~/.claude/skills/</code></pre>
+<p>Restart <code>claude</code> and type <code>/skills</code>. You should see <code>etsy-tag-check</code>.</p>
+<p><strong>Claude.ai</strong></p>
+<ol><li>Settings → Capabilities → turn on <strong>Code execution and file creation</strong>.</li><li>Zip the <code>etsy-tag-check</code> folder itself (<code>etsy-tag-check.zip</code> → <code>etsy-tag-check/SKILL.md</code>).</li><li>Open your Skills page (<code>claude.ai/plugins</code>) → <strong>Add</strong> → <strong>Upload skill</strong> → drop the zip.</li></ol>
+<p><strong>Codex, Cursor, Gemini CLI</strong></p>
+<p>Copy the <code>etsy-tag-check</code> folder into <code>.agents/skills/</code> (or <code>~/.agents/skills/</code>). Cursor also reads <code>.cursor/skills/</code>; Gemini CLI also reads <code>~/.gemini/skills/</code>.</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code class="language-powershell">New-Item -ItemType Directory -Force &quot;$HOME\.claude\skills&quot; | Out-Null
+Copy-Item -Recurse .\etsy-tag-check &quot;$HOME\.claude\skills\&quot;</code></pre>
+<p><strong>Use it</strong></p>
+<pre><code>Use etsy-tag-check on this listing:
+Title: &lt;your title&gt;
+Tags: &lt;your tags, one per line&gt;</code></pre>
+<h2>License and source</h2>
+<p>MIT. Use it, change it, share it. Etsy tag rules checked December 2026 against <a href="https://help.etsy.com/hc/en-us/articles/360000336307-How-to-Use-Tags-to-Get-Found-in-Search">Etsy Help</a>. Not affiliated with Etsy or Anthropic.</p>
+      
+<aside class="cta-card">
+  <div class="k">Paid pack · $19 launch</div>
+  <h3>Etsy Listing Refresh — four Agent Skills</h3>
+  <p>Audit a listing, build 13 tags that fit, see what a sale leaves after fees, and draft buyer replies you can send. Install in 3 minutes; 14-day fix-or-refund.</p>
+  <div class="btn-row">
+    <a class="btn" href="/pack/etsy-listing-refresh/">See the pack — $19</a>
+    <a class="btn btn-secondary" href="/free/etsy-tag-check/">Try the free Tag Check</a>
+  </div>
+</aside>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+        <p>Small skills that finish the boring half of running a shop.</p>
+        <a class="mail" href="mailto:hellomoon7777@gmail.com">hellomoon7777@gmail.com</a>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/free/etsy-tag-check/">Free Tag Check</a>
+        <a href="/pack/etsy-listing-refresh/">Etsy Listing Refresh — $19</a>
+      </div>
+      <div class="foot-col">
+        <h4>Trust</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/refunds/">Refunds</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Aidogu. Not affiliated with Etsy or Anthropic. Etsy, Claude, Codex, Cursor, and Gemini are trademarks of their respective owners and are named only to describe what the skills work with.</p>
+      <p>Field limits and fees checked December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

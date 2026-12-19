@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills vs MCP vs subagents: which one do you actually need? — Aidogu</title>
+<meta name="description" content="A one-minute decision table for three things people mix up. Knowledge and procedure go in a skill, outside systems go through MCP, delegating a task goes to a subagent.">
+<link rel="canonical" href="https://aidogu.net/guides/skills-vs-mcp-vs-subagents/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aidogu">
+<meta property="og:title" content="Skills vs MCP vs subagents: which one do you actually need? — Aidogu">
+<meta property="og:description" content="A one-minute decision table for three things people mix up. Knowledge and procedure go in a skill, outside systems go through MCP, delegating a task goes to a subagent.">
+<meta property="og:url" content="https://aidogu.net/guides/skills-vs-mcp-vs-subagents/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Skills vs MCP vs subagents: which one do you actually need?", "description": "A one-minute decision table for three things people mix up. Knowledge and procedure go in a skill, outside systems go through MCP, delegating a task goes to a subagent.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "publisher": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "mainEntityOfPage": "https://aidogu.net/guides/skills-vs-mcp-vs-subagents/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/guides/" class="active">Guides</a><a href="/free/etsy-tag-check/">Free Tag Check</a><a href="/pack/etsy-listing-refresh/" class="nav-cta">Pack — $19</a><a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="guide-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>Skills vs MCP vs subagents: which one do you actually need?</nav>
+    <div class="meta-line"><span class="tag">Guide 05 · Format</span><span>Last checked: December 2026</span><span>4 min read</span></div>
+    <h1>Skills vs MCP vs subagents: which one do you actually need?</h1>
+  </div>
+</div>
+<div class="guide-body">
+  <div class="wrap">
+    <article class="prose">
+      <p>People often ask whether they need a skill, an MCP server, or a subagent for a job. They are three different tools and the answer is usually obvious once you name what is missing.</p>
+<h2>The 1-minute decision table</h2>
+<div class="table-wrap"><table><thead><tr><th>What you actually need</th><th>Use this</th><th>One-line test</th></tr></thead><tbody><tr><td>The agent to follow your procedure, format, or rules — every time</td><td><strong>Skill</strong></td><td>"It is knowledge, not a connection."</td></tr><tr><td>The agent to reach something outside the chat: a database, an API, a calendar, your files</td><td><strong>MCP</strong></td><td>"It needs to fetch or change live data."</td></tr><tr><td>Separate work done in parallel, or a task that needs its own clean context</td><td><strong>Subagent</strong></td><td>"A helper would do this better than me in the main thread."</td></tr></tbody></table></div>
+<p>That is the whole rule. Everything below is the detail behind it.</p>
+<h2>Skill — a written procedure</h2>
+<p>A skill is a folder with a <code>SKILL.md</code>: instructions, rules, field limits, output templates, examples. It does not connect to anything. It makes the model do a job the way you would do it.</p>
+<p>Good fit for a small shop:</p>
+<ul><li>Check a listing against 140-character titles and 13 tags of 20 characters.</li><li>Turn a buyer message into three replies with your refund policy respected.</li><li>Do fee math the way your shop actually gets charged.</li><li>Format a weekly report the same way every Friday.</li></ul>
+<p>A skill costs zero setup beyond a folder. Its strength is repeatability: same steps, same output shape, same rules, every time. Its limit is real: a skill cannot see today's Etsy stats or read a live order unless something else gives it that data.</p>
+<h2>MCP — a connection with hands</h2>
+<p>MCP (Model Context Protocol) lets the agent call tools exposed by another system: list files, query a database, hit an API, drive a browser.</p>
+<p>Good fit:</p>
+<ul><li>Pull the last 30 orders from your shop platform and total the fees.</li><li>Read a Google Sheet where you track listings.</li><li>Post the finished report into Slack.</li></ul>
+<p>Do not build an MCP server because you want the model to follow a checklist. That is a skill. MCP adds moving parts — a server to run, credentials to store, permissions to think about — and you should pay that cost only when live data is involved.</p>
+<h2>Subagent — a helper with its own desk</h2>
+<p>A subagent is a separate agent run that gets its own task, works, and reports back. It keeps the main conversation clean and lets several jobs run side by side.</p>
+<p>Good fit:</p>
+<ul><li>Auditing 40 listings in batches while you keep working on one.</li><li>Researching a question while the main thread drafts the listing.</li><li>A reviewer pass over a draft: one agent writes, another checks against the rubric.</li></ul>
+<p>A subagent is not a procedure. If the helper has no skill to follow, it will invent its own way of doing the task — which is exactly what you did not want.</p>
+<h2>They stack, in this order</h2>
+<p>The simplest useful picture:</p>
+<pre><code>Skill    = the SOP (what to check, in what order, what to output)
+MCP      = the hands (live data and outside actions)
+Subagent = the helper (who runs the SOP on a batch, in its own context)</code></pre>
+<p>A real example: a "weekly listing refresh" for 20 listings.</p>
+<ol><li>The <strong>skill</strong> says how to score one listing and what the rewrite must look like.</li><li>An <strong>MCP</strong> connection (or a pasted export) supplies current titles and tags.</li><li>A <strong>subagent</strong> runs the skill on five listings and returns five rewrites while you review the rest.</li></ol>
+<p>Remove any one and the job still works — just slower or more manual. Building all three before you need them is over-engineering.</p>
+<h2>Common mixes, and the cheaper fix</h2>
+<div class="table-wrap"><table><thead><tr><th>Situation</th><th>What people build</th><th>What they needed</th></tr></thead><tbody><tr><td>Enforce "never promise a refund" in replies</td><td>A custom tool or fine-tune</td><td>A skill with a "Never" rule in the body</td></tr><tr><td>Count title characters</td><td>A web app</td><td>A skill with an explicit counting step and <code>n/140</code> output</td></tr><tr><td>Watch 50 listings every week</td><td>A skill</td><td>A skill plus a scheduled script or a subagent loop</td></tr><tr><td>Read live fee rates from Etsy</td><td>A skill</td><td>Either an MCP or a dated fee reference file checked monthly</td></tr></tbody></table></div>
+<h2>When to reach for a skill first</h2>
+<p>If you can write the job on one page as: inputs, steps, output, rules — you have a skill. That is the smallest, cheapest, most portable option: one folder, one file, works in Claude Code, Claude.ai, Codex, Cursor, and Gemini CLI.</p>
+<p>The Etsy Listing Refresh pack is four such one-page procedures: audit a listing, build 13 tags, do the fee math, draft buyer replies. No MCP server, no API key, no extra subscription.</p>
+<h2>Sources</h2>
+<ul><li>Agent Skills specification: https://github.com/agentskills/agentskills</li><li>Agent Skills open standard: https://agentscamp.com/guides/skills/agent-skills-open-standard</li><li>Claude Code skills docs: https://code.claude.com/docs/en/skills</li><li>Claude skills how-to: https://claude.com/docs/skills/how-to</li></ul>
+      
+<aside class="cta-card">
+  <div class="k">Paid pack · $19 launch</div>
+  <h3>Etsy Listing Refresh — four Agent Skills</h3>
+  <p>Audit a listing, build 13 tags that fit, see what a sale leaves after fees, and draft buyer replies you can send. Install in 3 minutes; 14-day fix-or-refund.</p>
+  <div class="btn-row">
+    <a class="btn" href="/pack/etsy-listing-refresh/">See the pack — $19</a>
+    <a class="btn btn-secondary" href="/free/etsy-tag-check/">Try the free Tag Check</a>
+  </div>
+</aside>
+      <div class="guide-foot-nav"><a href="/guides/claude-skills-windows/"><small>← Previous · 04</small>Where Claude skills live on Windows (and 3 mistakes that stop them loading)</a><a href="/guides/one-skill-four-agents/" style="text-align:right"><small>Next · 06 →</small>One SKILL.md, four agents: Claude Code, Codex, Cursor, Gemini CLI</a></div>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+        <p>Small skills that finish the boring half of running a shop.</p>
+        <a class="mail" href="mailto:hellomoon7777@gmail.com">hellomoon7777@gmail.com</a>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/free/etsy-tag-check/">Free Tag Check</a>
+        <a href="/pack/etsy-listing-refresh/">Etsy Listing Refresh — $19</a>
+      </div>
+      <div class="foot-col">
+        <h4>Trust</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/refunds/">Refunds</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Aidogu. Not affiliated with Etsy or Anthropic. Etsy, Claude, Codex, Cursor, and Gemini are trademarks of their respective owners and are named only to describe what the skills work with.</p>
+      <p>Field limits and fees checked December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

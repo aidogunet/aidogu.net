@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Claude skills live on Windows (and 3 mistakes that stop them loading) — Aidogu</title>
+<meta name="description" content="The exact Windows path for Claude Code skills, the PowerShell commands to install one, and the three mistakes that keep skills from loading on Windows.">
+<link rel="canonical" href="https://aidogu.net/guides/claude-skills-windows/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aidogu">
+<meta property="og:title" content="Where Claude skills live on Windows (and 3 mistakes that stop them loading) — Aidogu">
+<meta property="og:description" content="The exact Windows path for Claude Code skills, the PowerShell commands to install one, and the three mistakes that keep skills from loading on Windows.">
+<meta property="og:url" content="https://aidogu.net/guides/claude-skills-windows/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Where Claude skills live on Windows (and 3 mistakes that stop them loading)", "description": "The exact Windows path for Claude Code skills, the PowerShell commands to install one, and the three mistakes that keep skills from loading on Windows.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "publisher": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "mainEntityOfPage": "https://aidogu.net/guides/claude-skills-windows/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/guides/" class="active">Guides</a><a href="/free/etsy-tag-check/">Free Tag Check</a><a href="/pack/etsy-listing-refresh/" class="nav-cta">Pack — $19</a><a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="guide-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>Where Claude skills live on Windows (and 3 mistakes that stop them loading)</nav>
+    <div class="meta-line"><span class="tag">Guide 04 · Install</span><span>Last checked: December 2026</span><span>3 min read</span></div>
+    <h1>Where Claude skills live on Windows (and 3 mistakes that stop them loading)</h1>
+  </div>
+</div>
+<div class="guide-body">
+  <div class="wrap">
+    <article class="prose">
+      <p>On Windows the Claude Code skills folder is the same idea as on macOS, hidden under your user folder:</p>
+<pre><code>C:\Users\&lt;you&gt;\.claude\skills\&lt;skill-name&gt;\SKILL.md</code></pre>
+<p><code>&lt;you&gt;</code> is your Windows user name. <code>$HOME</code> in PowerShell points at <code>C:\Users\&lt;you&gt;</code>, so the commands below work without typing your user name.</p>
+<h2>Install a skill with PowerShell</h2>
+<p>Unzip the skill so you have a folder called, for example, <code>etsy-tag-check</code>. Open PowerShell in the folder that contains it and run:</p>
+<pre><code class="language-powershell">New-Item -ItemType Directory -Force &quot;$HOME\.claude\skills&quot; | Out-Null
+Copy-Item -Recurse .\etsy-tag-check &quot;$HOME\.claude\skills\&quot;</code></pre>
+<p>Start (or restart) Claude Code:</p>
+<pre><code class="language-powershell">claude</code></pre>
+<p>Then type <code>/skills</code> inside the session. You should see <code>etsy-tag-check</code> listed.</p>
+<p>To confirm the file is where Claude expects it:</p>
+<pre><code class="language-powershell">Get-ChildItem &quot;$HOME\.claude\skills&quot; -Recurse -Filter SKILL.md</code></pre>
+<p>You want one line per skill, ending in <code>etsy-tag-check\SKILL.md</code>.</p>
+<h2>The folder layout that works</h2>
+<pre><code>C:\Users\&lt;you&gt;\.claude\skills\
+└── etsy-tag-check\
+    ├── SKILL.md
+    └── references\
+        └── (optional reference files)</code></pre>
+<ul><li>One folder per skill.</li><li>The folder name must exactly equal the <code>name:</code> line in the frontmatter.</li><li><code>SKILL.md</code> sits directly inside that folder.</li></ul>
+<p>For one project only, use <code>.claude\skills\</code> inside the project folder instead of the user folder. Project skills travel with the repository; personal skills in <code>$HOME\.claude\skills</code> work in every session.</p>
+<h2>Mistake 1 — the folder name does not match <code>name</code></h2>
+<p>This is the most common reason a skill never shows up.</p>
+<div class="table-wrap"><table><thead><tr><th>Folder</th><th><code>name:</code> in SKILL.md</th><th>Loads?</th></tr></thead><tbody><tr><td><code>Etsy Tag Check</code></td><td><code>etsy-tag-check</code></td><td>No</td></tr><tr><td><code>etsy_tag_check</code></td><td><code>etsy-tag-check</code></td><td>No</td></tr><tr><td><code>etsy-tag-check</code></td><td><code>etsy-tag-check</code></td><td>Yes</td></tr></tbody></table></div>
+<p>Names are lowercase letters, numbers, and hyphens. When you rename a skill, rename the folder to match.</p>
+<h2>Mistake 2 — unzip made a folder inside a folder</h2>
+<p>When you right-click → Extract All in File Explorer, it often creates a folder named after the zip, and inside it the folder you actually want:</p>
+<pre><code>.claude\skills\etsy-tag-check\etsy-tag-check\SKILL.md</code></pre>
+<p>Claude looks for <code>skills\etsy-tag-check\SKILL.md</code> and does not search deeper. Move the inner folder up one level, so <code>SKILL.md</code> is directly inside the first <code>etsy-tag-check</code> folder.</p>
+<p>If you use the PowerShell <code>Copy-Item -Recurse</code> command above while already inside the inner folder, you get this mistake. Run the copy from the folder that *contains* <code>etsy-tag-check</code>, not from inside it.</p>
+<h2>Mistake 3 — the file is really <code>SKILL.md.txt</code></h2>
+<p>File Explorer hides known extensions by default, so a file that looks like <code>SKILL.md</code> can really be a text file named <code>SKILL.md.txt</code>. Two ways to check:</p>
+<pre><code class="language-powershell">Get-ChildItem &quot;$HOME\.claude\skills\etsy-tag-check&quot; | Format-List Name, Length</code></pre>
+<p>If you see <code>SKILL.md.txt</code>, open the file, then use <strong>View → File name extensions</strong> in Explorer to rename it properly. Avoid creating or editing <code>SKILL.md</code> with Notepad's "Save as text file" flow; use VS Code, Notepad++, or <code>code "$HOME\.claude\skills\etsy-tag-check\SKILL.md"</code>.</p>
+<h2>Two more Windows-only gotchas</h2>
+<ul><li><strong><code>.claude</code> is hidden in Explorer.</strong> Type the path in the address bar (<code>%USERPROFILE%\.claude\skills</code>) to get in.</li><li><strong>WSL is a separate home.</strong> If you run <code>claude</code> inside WSL (Ubuntu, etc.), it looks in the Linux home: <code>/home/&lt;user&gt;/.claude/skills/</code>, not the Windows one. Copy skills there with <code>cp -R etsy-tag-check ~/.claude/skills/</code> inside the WSL terminal.</li></ul>
+<h2>Quick troubleshooting table</h2>
+<div class="table-wrap"><table><thead><tr><th>What you see</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>/skills</code> list is empty</td><td>Folder copied to the wrong path</td><td>Check <code>$HOME\.claude\skills\...</code> with <code>Get-ChildItem</code></td></tr><tr><td>One skill missing</td><td>Folder name ≠ <code>name:</code></td><td>Rename the folder</td></tr><tr><td>Skill listed but never used</td><td>Description has no "Use when ..."</td><td>Rewrite the description</td></tr><tr><td>File "not found" in editor</td><td>Real name is <code>SKILL.md.txt</code></td><td>Turn on file name extensions, rename</td></tr><tr><td>Works in WSL, not in PowerShell (or reverse)</td><td>Two different home folders</td><td>Copy the skill into both <code>~/.claude/skills/</code> homes</td></tr></tbody></table></div>
+<p>For the full seven-step ordering after installing, see <a href="/guides/skill-not-loading/">Skill not loading? 7 checks, in order</a>.</p>
+<h2>Sources</h2>
+<ul><li>Claude Code docs, Skills: https://code.claude.com/docs/en/skills</li><li>Agent Skills specification: https://github.com/agentskills/agentskills</li></ul>
+      
+<aside class="cta-card">
+  <div class="k">Free sample · MIT</div>
+  <h3>Try Etsy Tag Check on one listing</h3>
+  <p>The lite version of the tag tool: counts 13 tags against the 20-character limit and flags repeats. No email needed. If you want the full set — audit, tag builder, fee math, buyer replies — the pack is $19 until January 2, 2027.</p>
+  <div class="btn-row">
+    <a class="btn" href="/free/etsy-tag-check/">Get the free Tag Check</a>
+    <a class="btn btn-secondary" href="/pack/etsy-listing-refresh/">See the pack — $19</a>
+  </div>
+</aside>
+      <div class="guide-foot-nav"><a href="/guides/skill-md-format/"><small>← Previous · 03</small>SKILL.md, field by field: the 6 frontmatter fields</a><a href="/guides/skills-vs-mcp-vs-subagents/" style="text-align:right"><small>Next · 05 →</small>Skills vs MCP vs subagents: which one do you actually need?</a></div>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+        <p>Small skills that finish the boring half of running a shop.</p>
+        <a class="mail" href="mailto:hellomoon7777@gmail.com">hellomoon7777@gmail.com</a>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/free/etsy-tag-check/">Free Tag Check</a>
+        <a href="/pack/etsy-listing-refresh/">Etsy Listing Refresh — $19</a>
+      </div>
+      <div class="foot-col">
+        <h4>Trust</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/refunds/">Refunds</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Aidogu. Not affiliated with Etsy or Anthropic. Etsy, Claude, Codex, Cursor, and Gemini are trademarks of their respective owners and are named only to describe what the skills work with.</p>
+      <p>Field limits and fees checked December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

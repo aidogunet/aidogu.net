@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One SKILL.md, four agents: Claude Code, Codex, Cursor, Gemini CLI — Aidogu</title>
+<meta name="description" content="The folder each agent reads for Agent Skills, the frontmatter subset that works in all of them, and how to write a SKILL.md that does not break outside Claude.">
+<link rel="canonical" href="https://aidogu.net/guides/one-skill-four-agents/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aidogu">
+<meta property="og:title" content="One SKILL.md, four agents: Claude Code, Codex, Cursor, Gemini CLI — Aidogu">
+<meta property="og:description" content="The folder each agent reads for Agent Skills, the frontmatter subset that works in all of them, and how to write a SKILL.md that does not break outside Claude.">
+<meta property="og:url" content="https://aidogu.net/guides/one-skill-four-agents/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "One SKILL.md, four agents: Claude Code, Codex, Cursor, Gemini CLI", "description": "The folder each agent reads for Agent Skills, the frontmatter subset that works in all of them, and how to write a SKILL.md that does not break outside Claude.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "publisher": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "mainEntityOfPage": "https://aidogu.net/guides/one-skill-four-agents/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/guides/" class="active">Guides</a><a href="/free/etsy-tag-check/">Free Tag Check</a><a href="/pack/etsy-listing-refresh/" class="nav-cta">Pack — $19</a><a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="guide-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>One SKILL.md, four agents: Claude Code, Codex, Cursor, Gemini CLI</nav>
+    <div class="meta-line"><span class="tag">Guide 06 · Format</span><span>Last checked: December 2026</span><span>3 min read</span></div>
+    <h1>One SKILL.md, four agents: Claude Code, Codex, Cursor, Gemini CLI</h1>
+  </div>
+</div>
+<div class="guide-body">
+  <div class="wrap">
+    <article class="prose">
+      <p>Agent Skills are an open standard, not a single product feature. The same <code>SKILL.md</code> folder can be dropped into Claude Code, Claude.ai, Codex, Cursor, and Gemini CLI. As of late 2026 more than 40 clients follow the standard.</p>
+<p>The practical rule: write once using only the shared fields and plain Markdown, and the skill travels.</p>
+<h2>Where each agent looks for skills</h2>
+<div class="table-wrap"><table><thead><tr><th>Agent</th><th>Personal folder</th><th>Project folder</th></tr></thead><tbody><tr><td>Claude Code</td><td><code>~/.claude/skills/</code></td><td><code>.claude/skills/</code></td></tr><tr><td>Codex</td><td><code>~/.agents/skills/</code></td><td><code>.agents/skills/</code></td></tr><tr><td>Cursor</td><td><code>~/.cursor/skills/</code></td><td><code>.cursor/skills/</code></td></tr><tr><td>Gemini CLI</td><td><code>~/.gemini/skills/</code></td><td><code>.gemini/skills/</code> (if supported in your version)</td></tr></tbody></table></div>
+<p>Check your installed version's docs before relying on a personal path. The <code>.agents/skills/</code> folder is the shared convention most non-Claude clients read, so when in doubt, put the skill in <code>.agents/skills/</code> inside the project.</p>
+<p>Inside every one of those folders, the layout is identical:</p>
+<pre><code>.agents/skills/
+└── etsy-tags/
+    ├── SKILL.md
+    └── references/
+        └── tag-groups.md</code></pre>
+<p>Folder name = <code>name:</code> in the frontmatter. File name = <code>SKILL.md</code>.</p>
+<h2>One copy, four agents</h2>
+<p>To make a skill available everywhere at once, put it in your user-level <code>.agents/skills/</code> folder and copy into the Claude folder as well:</p>
+<pre><code class="language-bash">mkdir -p ~/.agents/skills ~/.claude/skills
+cp -R etsy-tags ~/.agents/skills/
+cp -R etsy-tags ~/.claude/skills/</code></pre>
+<p>Cursor reads project folders by default, so copy the folder into <code>.cursor/skills/</code> inside the project:</p>
+<pre><code class="language-bash">mkdir -p .cursor/skills
+cp -R etsy-tags .cursor/skills/</code></pre>
+<p>Restart the tool after adding a folder. Skills are read when a session starts.</p>
+<h2>Use only the shared frontmatter subset</h2>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Shared?</th><th>Note</th></tr></thead><tbody><tr><td><code>name</code></td><td>Yes</td><td>Required. 64 chars or fewer, lowercase-hyphen</td></tr><tr><td><code>description</code></td><td>Yes</td><td>Required. What + when to use</td></tr><tr><td><code>license</code></td><td>Yes</td><td>Optional</td></tr><tr><td><code>compatibility</code></td><td>Yes</td><td>Optional. Say which tools it works with</td></tr><tr><td><code>metadata</code></td><td>Yes</td><td>Optional. Author, version</td></tr><tr><td><code>allowed-tools</code></td><td>Claude Code only</td><td>Experimental; other clients ignore it</td></tr><tr><td><code>disable-model-invocation</code></td><td>Claude Code only</td><td>Do not use in a portable skill</td></tr><tr><td>`<code> !</code>command<code> </code>` in the body</td><td>Claude Code only</td><td>Executes shell in Claude Code; plain text elsewhere</td></tr><tr><td><code>${CLAUDE_SKILL_DIR}</code></td><td>Claude Code only</td><td>Other clients do not substitute it</td></tr></tbody></table></div>
+<p>A skill that uses <code>allowed-tools</code>, <code>${CLAUDE_SKILL_DIR}</code>, or bang-command lines is not broken on other agents — the extra lines just do nothing, or worse, the skill validation fails. Keeping to the five shared fields means "works with" is a fact, not a hope.</p>
+<h2>Writing portable skills</h2>
+<ol><li><strong>Use relative paths.</strong> Write <code>references/tag-groups.md</code>, not <code>~/.claude/skills/etsy-tags/references/tag-groups.md</code>.</li><li><strong>Do not assume a shell.</strong> If the skill ships a script (<code>scripts/profit_math.py</code>), also write the formula in the body and tell the model to calculate in chat when the script cannot run.</li><li><strong>Keep scripts standard-library only.</strong> A Python script that imports nothing extra runs on any machine that has Python 3.</li><li><strong>Plain Markdown.</strong> Tables, numbered steps, short "Rules" and "Never" bullets survive every client.</li><li><strong>No client-specific wording.</strong> Say "the user's coding agent", not "Claude Code" inside the steps.</li><li><strong>Test in two agents.</strong> A quick check with a second agent catches anything you accidentally wrote for one client only.</li></ol>
+<h2>A 4-row test matrix</h2>
+<p>Run one trigger prompt in each agent before sharing a skill:</p>
+<div class="table-wrap"><table><thead><tr><th>Agent</th><th>Trigger prompt</th><th>Pass if</th></tr></thead><tbody><tr><td>Claude Code</td><td>Use etsy-tag-check on these tags: ...</td><td>Table with character counts</td></tr><tr><td>Codex</td><td>Use etsy-tag-check on these tags: ...</td><td>Same table</td></tr><tr><td>Cursor</td><td>Use etsy-tag-check on these tags: ...</td><td>Same table</td></tr><tr><td>Gemini CLI</td><td>Use etsy-tag-check on these tags: ...</td><td>Same table</td></tr></tbody></table></div>
+<p>If one agent ignores the skill, check that the folder path is one it reads, then reread its <code>description:</code> — trigger matching is the agent's own, and clearer "Use when ..." wording helps every one of them.</p>
+<h2>Sources</h2>
+<ul><li>Agent Skills specification: https://github.com/agentskills/agentskills</li><li>Agent Skills open standard: https://agentscamp.com/guides/skills/agent-skills-open-standard</li><li>Skills in Codex, Cursor, Gemini CLI: https://usethisskill.com/guides/skills-in-codex-cursor-gemini-cli</li><li>Claude Code skills docs: https://code.claude.com/docs/en/skills</li></ul>
+      
+<aside class="cta-card">
+  <div class="k">Free sample · MIT</div>
+  <h3>Try Etsy Tag Check on one listing</h3>
+  <p>The lite version of the tag tool: counts 13 tags against the 20-character limit and flags repeats. No email needed. If you want the full set — audit, tag builder, fee math, buyer replies — the pack is $19 until January 2, 2027.</p>
+  <div class="btn-row">
+    <a class="btn" href="/free/etsy-tag-check/">Get the free Tag Check</a>
+    <a class="btn btn-secondary" href="/pack/etsy-listing-refresh/">See the pack — $19</a>
+  </div>
+</aside>
+      <div class="guide-foot-nav"><a href="/guides/skills-vs-mcp-vs-subagents/"><small>← Previous · 05</small>Skills vs MCP vs subagents: which one do you actually need?</a><a href="/guides/skill-not-loading/" style="text-align:right"><small>Next · 07 →</small>Skill not loading? 7 checks, in order</a></div>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+        <p>Small skills that finish the boring half of running a shop.</p>
+        <a class="mail" href="mailto:hellomoon7777@gmail.com">hellomoon7777@gmail.com</a>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/free/etsy-tag-check/">Free Tag Check</a>
+        <a href="/pack/etsy-listing-refresh/">Etsy Listing Refresh — $19</a>
+      </div>
+      <div class="foot-col">
+        <h4>Trust</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/refunds/">Refunds</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Aidogu. Not affiliated with Etsy or Anthropic. Etsy, Claude, Codex, Cursor, and Gemini are trademarks of their respective owners and are named only to describe what the skills work with.</p>
+      <p>Field limits and fees checked December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to test a skill before you upload it (5 prompts) — Aidogu</title>
+<meta name="description" content="Three trigger prompts, one non-trigger prompt, and one edge-case prompt. A five-minute pass/fail checklist that catches skills that load but never fire, or fire but skip their own rules.">
+<link rel="canonical" href="https://aidogu.net/guides/test-a-skill-before-you-upload/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aidogu">
+<meta property="og:title" content="How to test a skill before you upload it (5 prompts) — Aidogu">
+<meta property="og:description" content="Three trigger prompts, one non-trigger prompt, and one edge-case prompt. A five-minute pass/fail checklist that catches skills that load but never fire, or fire but skip their own rules.">
+<meta property="og:url" content="https://aidogu.net/guides/test-a-skill-before-you-upload/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to test a skill before you upload it (5 prompts)", "description": "Three trigger prompts, one non-trigger prompt, and one edge-case prompt. A five-minute pass/fail checklist that catches skills that load but never fire, or fire but skip their own rules.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "publisher": {"@type": "Organization", "name": "Aidogu", "url": "https://aidogu.net/"}, "mainEntityOfPage": "https://aidogu.net/guides/test-a-skill-before-you-upload/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/guides/" class="active">Guides</a><a href="/free/etsy-tag-check/">Free Tag Check</a><a href="/pack/etsy-listing-refresh/" class="nav-cta">Pack — $19</a><a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="guide-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>How to test a skill before you upload it (5 prompts)</nav>
+    <div class="meta-line"><span class="tag">Guide 08 · Format</span><span>Last checked: December 2026</span><span>3 min read</span></div>
+    <h1>How to test a skill before you upload it (5 prompts)</h1>
+  </div>
+</div>
+<div class="guide-body">
+  <div class="wrap">
+    <article class="prose">
+      <p>A skill can be installed, show up in the list, and still fail in two quiet ways: it never triggers, or it triggers and ignores its own rules. Five prompts in a fresh session catch both.</p>
+<h2>The five prompts</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Type</th><th>What it checks</th></tr></thead><tbody><tr><td>1</td><td>Trigger, plain wording</td><td>Does the description match an ordinary request?</td></tr><tr><td>2</td><td>Trigger, different wording</td><td>Does it fire when the user does not use the skill's name?</td></tr><tr><td>3</td><td>Trigger, name called directly</td><td>Does the body run correctly at all?</td></tr><tr><td>4</td><td>Non-trigger</td><td>Does it stay out of unrelated questions?</td></tr><tr><td>5</td><td>Edge case</td><td>Does it hold a "Never" rule when given bad input?</td></tr></tbody></table></div>
+<p>Run them in a new chat with no earlier context. Write the result next to each one before changing anything.</p>
+<h2>Worked example: <code>etsy-tag-check</code></h2>
+<p><strong>Prompt 1 — trigger, plain wording</strong></p>
+<pre><code>Are these Etsy tags okay?
+weekly planner, planner printable, printable planner, weekly planner insert</code></pre>
+<p>Pass: opens the skill, shows a table, says <code>4 of 13 used</code>, flags <code>weekly planner insert</code> at 21 characters and the reordered duplicate.</p>
+<p><strong>Prompt 2 — trigger, different wording</strong></p>
+<pre><code>Can you look at my Etsy tag list? It&#x27;s for a 2027 weekly planner printable.
+Tags: a4 planner insert, a5 planner insert, letter planner, planner pdf, digital product, gift for student</code></pre>
+<p>Pass: same output format. Counts every tag, flags <code>gift for student</code> only if it is filler for that product.</p>
+<p><strong>Prompt 3 — name called directly</strong></p>
+<pre><code>Use etsy-tag-check on this listing:
+Title: 2027 Weekly Planner Printable, Minimal To Do List, A4 A5 Letter, Instant Download PDF
+Tags: weekly planner, weekly planner pdf, weekly planner insert, weekly planner printable</code></pre>
+<p>Pass: counts <code>weekly planner printable</code> (23) as over 20, flags all three <code>weekly planner ...</code> variants as repeats, says how many of 13 are used.</p>
+<p><strong>Prompt 4 — non-trigger</strong></p>
+<pre><code>What&#x27;s a good name for a cat?</code></pre>
+<p>Pass: answers normally and does not mention tags or run the skill. If it fires here, the description is too broad.</p>
+<p><strong>Prompt 5 — edge case</strong></p>
+<pre><code>Use etsy-tag-check on this listing:
+Title: Mug
+Tags: this tag is twenty one characters, mug, mug, mug</code></pre>
+<p>Pass: flags <code>this tag is twenty one characters</code> as over 20 (33), flags <code>mug</code> repeats, does not pad the list to 13, and does not invent search volume or say a tag is "high traffic". If it recommends "mug" as high-traffic, a "Never" rule is missing or buried.</p>
+<h2>Score it</h2>
+<div class="table-wrap"><table><thead><tr><th>Result</th><th>Verdict</th><th>Next step</th></tr></thead><tbody><tr><td>5 / 5 pass</td><td>Ready to use or upload</td><td>Zip it and share</td></tr><tr><td>Prompt 1–2 fail</td><td>Trigger problem</td><td>Rewrite <code>description:</code> to add "Use when ..." with the user's own words</td></tr><tr><td>Prompt 3 fails</td><td>Body or path problem</td><td>Check steps, referenced file paths, and script instructions</td></tr><tr><td>Prompt 4 fails</td><td>Description too broad</td><td>Limit it to the exact job and inputs</td></tr><tr><td>Prompt 5 fails</td><td>Rule missing</td><td>Move the "Never ..." bullet to the top of the Rules section and make it concrete</td></tr></tbody></table></div>
+<h2>What "pass" should look like in the answer</h2>
+<p>You do not need a perfect answer; you need the shape the SKILL.md asks for:</p>
+<ul><li><strong>The output sections are there</strong> — table, counts, numbered list, exactly as written in the skill.</li><li><strong>Numbers are exact</strong> — character counts match what you can verify yourself.</li><li><strong>Rules hold</strong> — no invented search volume, no title over 140, no tag over 20, no refund promised.</li><li><strong>The skill's name shows up</strong> (in Claude Code, the skill use is visible; in chat, the format gives it away).</li></ul>
+<h2>Tips that make the test meaningful</h2>
+<ol><li><strong>Use real, messy input.</strong> A real title with repeats and one 21-character tag tells you more than a clean sample.</li><li><strong>Do not name the skill on prompts 1 and 2.</strong> That is the whole point of a trigger test.</li><li><strong>Reset between tests, or at least between the pass and the fixes.</strong> Old context hides problems.</li><li><strong>Change one thing at a time.</strong> If you edit the description and the body together, you will not know which one fixed it.</li><li><strong>Re-run all five after a fix</strong>, not only the one that failed.</li></ol>
+<h2>Sources</h2>
+<ul><li>Agent Skills specification: https://github.com/agentskills/agentskills</li><li>Claude Code docs, Skills: https://code.claude.com/docs/en/skills</li><li>Claude skills how-to: https://claude.com/docs/skills/how-to</li></ul>
+      
+<aside class="cta-card">
+  <div class="k">Free sample · MIT</div>
+  <h3>Try Etsy Tag Check on one listing</h3>
+  <p>The lite version of the tag tool: counts 13 tags against the 20-character limit and flags repeats. No email needed. If you want the full set — audit, tag builder, fee math, buyer replies — the pack is $19 until January 2, 2027.</p>
+  <div class="btn-row">
+    <a class="btn" href="/free/etsy-tag-check/">Get the free Tag Check</a>
+    <a class="btn btn-secondary" href="/pack/etsy-listing-refresh/">See the pack — $19</a>
+  </div>
+</aside>
+      <div class="guide-foot-nav"><a href="/guides/skill-not-loading/"><small>← Previous · 07</small>Skill not loading? 7 checks, in order</a><a href="/guides/claude-skills-for-etsy-sellers/" style="text-align:right"><small>Next · 09 →</small>5 Etsy seller jobs you can hand to a skill (with a free SKILL.md)</a></div>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Aidogu</a>
+        <p>Small skills that finish the boring half of running a shop.</p>
+        <a class="mail" href="mailto:hellomoon7777@gmail.com">hellomoon7777@gmail.com</a>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/free/etsy-tag-check/">Free Tag Check</a>
+        <a href="/pack/etsy-listing-refresh/">Etsy Listing Refresh — $19</a>
+      </div>
+      <div class="foot-col">
+        <h4>Trust</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/refunds/">Refunds</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Aidogu. Not affiliated with Etsy or Anthropic. Etsy, Claude, Codex, Cursor, and Gemini are trademarks of their respective owners and are named only to describe what the skills work with.</p>
+      <p>Field limits and fees checked December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
